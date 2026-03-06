@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Designer Edition</title>
+    <style>
+        /* Modern Designer Background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #70e1f5 100%);
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        /* Glass-morphism Card Style */
+        section, .container-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            margin: 20px auto;
+            padding: 30px;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            color: white;
+            padding: 40px 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #70e1f5;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input[type="button"], input[type="submit"] {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        input[type="button"]:hover, input[type="submit"]:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th { background: #1e3c72; color: white; padding: 12px; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; text-align: center; }
+
+        #main-app { display: none; }
+
+        footer {
+            color: white;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header align="center">
+        <h1>FitTrack</h1>
+        <p>Your Daily Fitness Companion</p>
+    </header>
+<hr>
+<marquee style="color: white" behavior="scroll" direction="left">
+welcome to FitTrack 
+</marquee>
+<hr>
+
+    <section id="register">
+        <h2 align="center">Create Account</h2>
+        <p align="center">Join thousands of users reaching their goals.</p>
+        <form id="regForm">
+            <label>Full Name</label>
+            <input type="text" id="userName" placeholder="John Doe" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" required>
+
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" required>
+
+            <input type="button" value="Get Started" onclick="completeRegistration()">
+        </form>
+    </section>
+
+    <div id="main-app">
+        <nav align="center">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#workout">Weight Loss</a>
+            <a href="#history">Muscle Gain</a>
+        </nav>
+
+        <section id="dashboard"> 
+            
+            <h1 align="center" id="welcomeMsg">Welcome</h1>
+            <div style="display: flex; justify-content: space-around; text-align: center;">
+                
+            </div>
+        </section>
+
+        <section id="workout">
+            <h2>Way to Weight loss</h2>
+            <a href="https://www.webmd.com/fitness-exercise/ss/slideshow-exercises-weightloss">Click for your way</a>
+        </section>
+
+        <section id="history">
+            <h2>Way to Muscle gain</h2>
+            <a href="https://zing-gym.coach/both/age-workout?utm_source=Google&utm_medium=cpc&utm_campaign=4036_WEB_YD_GG_WW_FMFLOW_Brand_MaxConv_ALL_1502&adgroupid=164106952692&utm_term=zing&adpos=&gc_id=21013874802&gad_source=1&gad_campaignid=21013874802&gbraid=0AAAAApNMhzUlj3XhOtrUcPzuQL_82VCkE&gclid=CjwKCAiAmp3LBhAkEiwAJM2JUM-bbrBQF9ttcgjy0xt1xm10wZBQKM93aM4Mh18N8sEE8J1gXWpKJhoCEvQQAvD_BwE">Click for your way</a>
+        </section>
+    </div>
+
+    <footer align="center">
+        <p>&copy; 2026 FitTrack. Built for Champions.</p>
+    </footer>
+
+    <script>
+        function completeRegistration() {
+            const name = document.getElementById('userName').value;
+            if(name === "") {
+                alert("Please enter your name");
+                return;
+            }
+            
+            // Hide Register, Show App
+            document.getElementById('register').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            
+            // Personalize the dashboard - UPDATED LINE BELOW
+            document.getElementById('welcomeMsg').innerText = "Welcome, " + name + "!";
+        }
+
+        // Added functionality to make the form work
+        function addWorkout(event) {
+            event.preventDefault();
+            const activity = document.getElementById('actName').value;
+            const mins = document.getElementById('actMin').value;
+            const table = document.getElementById('historyTable').getElementsByTagName('tbody')[0];
+            const date = new Date().toLocaleDateString();
+
+            let newRow = table.insertRow();
+            newRow.innerHTML = `<td>${date}</td><td>${activity}</td><td>${mins * 7} kcal</td>`;
+            
+            event.target.reset(); // Clears the form
+            alert("Workout Saved!");
+        }
+    </script>
+
+</body>
+</html>
